@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Strength Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/zxcvbn/dist/zxcvbn.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="eyebrow">Live Analyzer</div>
+      <h1>Password Strength Analyzer</h1>
+      <p class="lead">Entropy math, pattern checks, and breach lookups help users craft safer passwords in real time.</p>
+    </header>
+
+    <main class="card">
+      <label for="password">Try a password</label>
+      <p class="helper">Aim for 8+ characters with uppercase, lowercase, and a symbol. Avoid common words and repeats.</p>
+      <div class="input-row">
+        <input id="password" type="password" autocomplete="off" placeholder="Type here..." />
+        <button id="toggle-visibility" type="button" aria-label="Toggle visibility">Show</button>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div class="meter-fill" id="meter-fill"></div>
+      </div>
+      <div class="grid">
+        <div>
+          <div class="stat-label">Strength</div>
+          <div class="stat-value" id="strength-label">—</div>
+        </div>
+        <div>
+          <div class="stat-label">Entropy</div>
+          <div class="stat-value" id="entropy">—</div>
+        </div>
+        <div>
+          <div class="stat-label">Guesses</div>
+          <div class="stat-value" id="guesses">—</div>
+        </div>
+        <div>
+          <div class="stat-label">Breach Status</div>
+          <div class="stat-value" id="breach">—</div>
+        </div>
+      </div>
+
+      <div class="findings" id="findings"></div>
+    </main>
+    <footer class="footnote">Breach checks use k-anonymity; passwords never leave your browser.</footer>
+  </div>
+</body>
+</html>
